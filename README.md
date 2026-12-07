@@ -1,9 +1,9 @@
-# Simple Key-Value Store
+Simple Key-Value Store
 
-## Description
+Description
 A command-line key-value store written in C. The program allows users to store, retrieve, update, and delete data using commands.
 
-## Features
+Features
 - SET and GET
 - DEL and EXISTS
 - MSET and MGET
@@ -16,22 +16,22 @@ A command-line key-value store written in C. The program allows users to store, 
 - FLUSHDB
 - Persistent storage using `data.db`
 
-## Compilation
+Compilation
 Compile the program using:
 
 ```bash
 gcc main.c database.c -o database2.exe
 ```
 
-## Running
+Running
 Run the program:
 
 ```bash
 ./database2.exe
 ```
 
-## Testing
+Testing
 The project includes a test script in the `tests` directory.
 
-## Author
+Author
 Taylor Shaver

@@ -438,26 +438,70 @@ void lrange(char *key, int start, int stop) {
   }
 }
 
+char *lpop(char *key) {
+  static char value[256];
+
+  for (int i = 0; i < list_count; i++) {
+    if (strcmp(lists[i].key, key) == 0) {
+      if (lists[i].count == 0) {
+        return NULL;
+      }
+
+      strcpy(value, lists[i].values[0]);
+
+      for (int j = 0; j < lists[i].count - 1; j++) {
+        strcpy(lists[i].values[j], lists[i].values[j + 1]);
+      }
+
+      lists[i].count--;
+
+      if (!transaction_active) {
+        db = fopen("data.db", "a");
+
+        if (db != NULL) {
+          fprintf(db, "LDEL %s\n", key);
+
+          for (int j = 0; j < lists[i].count; j++) {
+            fprintf(db, "RPUSH %s %s\n", key, lists[i].values[j]);
+          }
+
+          fclose(db);
+        }
+      }
+
+      return value;
+    }
+  }
+
+  return NULL;
+}
+
 void incr(char *key) {
   char *value = get(key);
 
-  if (value != NULL) {
-    int number = atoi(value);
-    number++;
-    sprintf(value, "%d", number);
-    set(key, value);
+  if (value == NULL) {
+    set(key, "1");
+    return;
   }
+
+  int number = atoi(value);
+  number++;
+  sprintf(value, "%d", number);
+  set(key, value);
 }
 
 void decr(char *key) {
   char *value = get(key);
 
-  if (value != NULL) {
-    int number = atoi(value);
-    number--;
-    sprintf(value, "%d", number);
-    set(key, value);
+  if (value == NULL) {
+    set(key, "-1");
+    return;  
   }
+  
+  int number = atoi(value);
+  number--;
+  sprintf(value, "%d", number);
+  set(key, value);
 }
 
 void flushdb() {
@@ -540,10 +584,12 @@ void range(char *start, char *end) {
     }
 
     if (strcmp(entries[i].key, start) >= 0 &&
-        strcmp(entries[i].key, end) <= 0) {
+        (end[0] == '\0' || strcmp(entries[i].key, end) <= 0)) {
       printf("%s\n", entries[i].key);
     }
   }
+
+  printf("END\n");
 }
 
 void mset(char *keys[], char *values[], int count) {

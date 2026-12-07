@@ -24,6 +24,7 @@ void hgetall(char *hash);
 void lpush(char *key, char *value);
 void rpush(char *key, char *value);
 void lrange(char *key, int start, int stop);
+char *lpop(char *key);
 void incr(char *key);
 void decr(char *key);
 void flushdb();

@@ -33,15 +33,13 @@ int main() {
         if (result != NULL) {
           printf("%s\n", result);
         }
-        else {
-          printf("(nil)\n");
-        }
       }  
     }
     else if (token != NULL && strcmp(token, "DEL") == 0) {
       char *key = strtok(NULL, " \t\n");
 
       if (key != NULL) {
+        printf("%d\n", exists(key));
         del(key);
       }
     }
@@ -58,7 +56,9 @@ int main() {
       char *seconds = strtok(NULL, " \t\n");
 
       if (key != NULL && seconds != NULL) {
+        int result = exists(key);
         expire(key, atoi(seconds));
+        printf("%d\n", result);
       }
     }
     
@@ -74,11 +74,12 @@ int main() {
       char *start = strtok(NULL, " \t\n");
       char *end = strtok(NULL, " \t\n");
 
-      if (start != NULL && end != NULL) {
-        range(start, end);
+      if (end == NULL || strcmp(end, "\"\"") == 0) {
+          end = "";
       }
-    }
 
+        range(start, end);
+    }
     else if (token != NULL && strcmp(token, "MSET") == 0) {
       char *keys[100];
       char *values[100];
@@ -193,11 +194,24 @@ int main() {
       }
     }
 
+    else if (token != NULL && strcmp(token, "LPOP") == 0) {
+      char *key = strtok(NULL, " \t\n");
+    
+      if (key != NULL) {
+        char *result = lpop(key);
+    
+        if (result != NULL) {
+          printf("%s\n", result);
+        }
+      }
+    }
+
     else if (token != NULL && strcmp(token, "INCR") == 0) {
       char *key = strtok(NULL, " \t\n");
 
       if (key != NULL) {
         incr(key);
+        printf("%s\n", get(key));
       }
     }
 
@@ -206,6 +220,7 @@ int main() {
 
       if (key != NULL) {
         decr(key);
+        printf("%s\n", get(key));
       }
     }
 
@@ -217,6 +232,8 @@ int main() {
       close_database();
       break;
     }
+
+    fflush(stdout);
   }
 
   return 0;

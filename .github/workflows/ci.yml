@@ -1,0 +1,25 @@
+
+name: C Build and Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install tools
+        run: sudo apt-get update && sudo apt-get install -y gcc clang
+
+      - name: Build project
+        run: gcc -Wall -Wextra -std=c11 main.c database.c -o database
+
+      - name: Lint project
+        run: clang --analyze -std=c11 main.c database.c

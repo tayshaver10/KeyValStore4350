@@ -1,0 +1,80 @@
+SET name Aoi
+SET name Aoi
+SET name Aoi
+SET name Aoi
+SET name Aoi
+SET name aoi
+SET name aoi
+SET name aoi
+SET name aoi
+SET city DENTON
+SET age 34
+DEL name
+SET name aoi
+SET apple red
+SET grape purple
+SET mango organe
+SET fruit apple
+HSET user name Kenchin
+HSET user age 32
+LPUSH testlist apple
+LPUSH test2 apple
+RPUSH test2 grape
+SET count 5
+SET count 6
+SET count 5
+SET fruit apple
+HSET colors favorite blue
+LPUSH numbers 1
+FLUSHDB
+SET fruit apple
+SET fruit apple
+SET fruit orange
+HSET colors favorite blue
+HSET colors favorite gree
+RPUSH fruits apple
+LDEL fruits
+RPUSH fruits apple
+RPUSH fruits orange
+SET temporary hello
+EXPIRE temporary 1796621999
+RPUSH fruits apple
+DEL fruit
+DEL temporary
+HDEL colors favorite
+LDEL fruits
+LDEL colors
+RPUSH colors blue
+RPUSH colors blue
+RPUSH test blue
+LDEL test2
+RPUSH test2 blue
+LPUSH final apple
+RPUSH final orange
+SET counter 10
+SET counter 11
+SET counter 10
+SET temp hello
+EXPIRE temp 1796623768
+SET name Aoi
+SET city Crowley
+SET major Business
+SET mango orange
+SET plum purple
+SET lime green
+DEL name
+SET apple red
+SET banana yellow
+SET cherry red
+DEL city
+SET lime green
+SET mango orange
+SET plum purple
+DEL major
+DEL lime
+HSET student name Kenny
+HSET student major Computing
+SET animal panda
+SET animal eagle
+HSET colors favorite purple
+HSET colors favorite green

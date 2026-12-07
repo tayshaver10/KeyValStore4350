@@ -75,11 +75,12 @@ int main() {
       char *end = strtok(NULL, " \t\n");
 
       if (end == NULL || strcmp(end, "\"\"") == 0) {
-          end = "";
+        end = "";
       }
 
-        range(start, end);
+      range(start, end);
     }
+
     else if (token != NULL && strcmp(token, "MSET") == 0) {
       char *keys[100];
       char *values[100];
